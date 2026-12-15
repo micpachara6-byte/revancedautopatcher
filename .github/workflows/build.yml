@@ -76,6 +76,18 @@ jobs:
           echo "${DELIM}" >> "$GITHUB_OUTPUT"
           cp -f build.md build.tmp
 
+      - name: Fetch latest MicroG-RE (arm64-v8a & armeabi-v7a)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build
+          gh release download \
+            --repo MorpheApp/MicroG-RE \
+            --pattern "*-icon-arm64-v8a.apk" \
+            --pattern "*-icon-armeabi-v7a.apk" \
+            --dir build \
+            --clobber
+
       - name: Upload release
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
@@ -90,6 +102,7 @@ jobs:
           else
             gh release create "$TAG" ./build/* --title "Release" --notes "$BODY"
           fi
+
 
       - name: Update modules changelog and update json
         id: update_config
