@@ -76,17 +76,14 @@ jobs:
           echo "${DELIM}" >> "$GITHUB_OUTPUT"
           cp -f build.md build.tmp
 
-      - name: Fetch latest MicroG-RE and MicroG-Revanced (arm64-v8a & armeabi-v7a)
+      - name: Fetch latest MicroG-RE (arm64-v8a & armeabi-v7a)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p build
           gh release download \
             --repo MorpheApp/MicroG-RE \
-            --dir build \
-            --clobber
-          gh release download \
-            --repo ReVanced/GmsCore \
+            --pattern "*.apk" \
             --dir build \
             --clobber
 
