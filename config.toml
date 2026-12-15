@@ -4,14 +4,14 @@ parallel-jobs = 1
 [YouTube-Morphe]
 app-name = "YouTube"
 build-mode = "apk"
-apkmirror-dlurl = "https://apkmirror.com"
-archive-dlurl = "https://archive.org"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
 enable-update-checks = true
 
 [Music-Morphe]
 app-name = "Music"
 build-mode = "apk"
 arch = "both"
-apkmirror-dlurl = "https://apkmirror.com"
-archive-dlurl = "https://archive.org"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
 enable-update-checks = true
