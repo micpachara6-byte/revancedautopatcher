@@ -49,28 +49,6 @@ jobs:
           if [ -z "$TAG" ]; then TAG=0; fi
           echo "NEXT_VER_CODE=$((TAG + 1))" >> $GITHUB_OUTPUT
 
-  
-      - name: Fetch Official ReVanced Patches from GitLab
-        run: |
-          mkdir -p temp/revanced-rv
-          HOST="gitlab.com"
-          API_PATH="api/v4/projects/80488462/releases"
-          REL_JSON=$(curl -fsSL "https://${HOST}/${API_PATH}")
-          RVP_URL=$(echo "$REL_JSON" | jq -r '.[0].assets.links[] | select(.name | endswith(".rvp") and (contains("-dev") | not)) | .direct_asset_url' | head -n 1)
-          if [[ -z "$RVP_URL" ]]; then
-            RVP_URL=$(echo "$REL_JSON" | jq -r '.[].assets.links[] | select(.name | endswith(".rvp")) | .direct_asset_url' | head -n 1)
-          fi
-          RVP_NAME=$(basename "$RVP_URL")
-          echo "Downloading $RVP_NAME from GitLab..."
-          curl -fsSL "$RVP_URL" -o "temp/revanced-rv/$RVP_NAME"
-
-
-      - name: Patch build.sh for latest Anddea (Reseam CLI)
-        run: |
-          sed -i 's|java -jar "\$cli"|if [[ "\$cli" == *.jar ]]; then java -jar "\$cli"; else chmod +x "\$cli" \&\& "\$cli"; fi|g' build.sh utils.sh
-          sed -i 's|\*patches-\*\.rvp|\*patches-\*.\(rvp\|mpp\|reseam\)|g' utils.sh
-
-
       - name: Build modules/APKs
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
