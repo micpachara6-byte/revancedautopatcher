@@ -1,17 +1,78 @@
 enable-module-update = false
 parallel-jobs = 1
 
+# ─── YouTube ───────────────────────────────────────────────
+
 [YouTube-Morphe]
 app-name = "YouTube"
 build-mode = "apk"
+arch = "all"
+patches-source = "MorpheApp/morphe-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
 enable-update-checks = true
+# → package: app.morphe.android.youtube
+
+[YouTube-Official]
+app-name = "YouTube"
+build-mode = "apk"
+arch = "all"
+patches-source = "ReVanced/revanced-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "ReVanced"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
+enable-update-checks = true
+# → package: app.revanced.android.youtube
+
+[YouTube-Anddea]
+app-name = "YouTube"
+build-mode = "apk"
+arch = "all"
+patches-source = "anddea/revanced-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Anddea"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
+enable-update-checks = true
+# → package: app.anddea.android.youtube
+
+# ─── YouTube Music ─────────────────────────────────────────
 
 [Music-Morphe]
 app-name = "Music"
 build-mode = "apk"
 arch = "both"
+patches-source = "MorpheApp/morphe-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
 enable-update-checks = true
+# → package: app.morphe.android.apps.youtube.music
+
+[Music-Official]
+app-name = "Music"
+build-mode = "apk"
+arch = "both"
+patches-source = "ReVanced/revanced-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "ReVanced"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
+enable-update-checks = true
+# → package: app.revanced.android.apps.youtube.music
+
+[Music-Anddea]
+app-name = "Music"
+build-mode = "apk"
+arch = "both"
+patches-source = "anddea/revanced-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Anddea"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
+enable-update-checks = true
+# → package: app.anddea.android.apps.youtube.music
