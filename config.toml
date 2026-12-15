@@ -8,10 +8,18 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
 enable-update-checks = true
 
-[Music-Morphe]
-app-name = "Music"
+[Music-Morphe-Armeabi-v7a]
+app-name = "Music_Arm"
 build-mode = "apk"
 arch = "arm-v7a"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
+enable-update-checks = true
+
+[Music-Morphe-Arm-v8a]
+app-name = "Music_Arm64"
+build-mode = "apk"
+arch = "arm-v8a"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
 enable-update-checks = true
