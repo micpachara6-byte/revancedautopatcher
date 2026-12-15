@@ -49,6 +49,17 @@ jobs:
           if [ -z "$TAG" ]; then TAG=0; fi
           echo "NEXT_VER_CODE=$((TAG + 1))" >> $GITHUB_OUTPUT
 
+  
+      - name: Fetch Official ReVanced Patches from GitLab
+        run: |
+          mkdir -p temp/revanced-rv
+          REL_JSON=$(curl -fsSL "https://gitlab.com/ReVanced/revanced-patches")
+          RVP_URL=$(echo "$REL_JSON" | jq -r '.assets.links[] | select(.name | endswith(".rvp") and (contains("-dev") | not)) | .direct_asset_url' | head -n 1)
+          RVP_NAME=$(basename "$RVP_URL")
+          echo "Downloading $RVP_NAME from GitLab..."
+          curl -fsSL "$RVP_URL" -o "temp/revanced-rv/$RVP_NAME"
+
+
       - name: Build modules/APKs
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
