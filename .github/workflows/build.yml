@@ -59,6 +59,11 @@ jobs:
           echo "Downloading $RVP_NAME from GitLab..."
           curl -fsSL "$RVP_URL" -o "temp/revanced-rv/$RVP_NAME"
 
+      - name: Patch build.sh for latest Anddea (Reseam CLI)
+        run: |
+          sed -i 's|java -jar "\$cli"|if [[ "\$cli" == *.jar ]]; then java -jar "\$cli"; else chmod +x "\$cli" \&\& "\$cli"; fi|g' build.sh utils.sh
+          sed -i 's|\*patches-\*\.rvp|\*patches-\*.\(rvp\|mpp\|reseam\)|g' utils.sh
+
 
       - name: Build modules/APKs
         env:
